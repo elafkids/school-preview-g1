@@ -45,8 +45,11 @@ body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#fff4ec;color
 .opt.good{background:#d3f5e3;border-color:#2bb673}
 @keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
 .fb{min-height:26px;font-weight:700;margin-top:10px;font-size:17px}
-.bar{height:8px;background:#ffd9de;border-radius:99px;margin:10px 12px 0;overflow:hidden}
-.bar i{display:block;height:100%;background:#ff5d73;width:0;border-radius:99px}
+.ctrl{display:flex;align-items:center;gap:10px;margin:12px 12px 0}
+.pp{border:0;border-radius:50%;width:46px;height:46px;background:#ff5d73;color:#fff;font-size:20px;cursor:pointer;flex:none;box-shadow:0 3px 0 #d1415a}
+.seek{flex:1;height:16px;background:#ffd9de;border-radius:99px;cursor:pointer;position:relative;touch-action:none}
+.seek i{position:absolute;top:0;bottom:0;right:0;background:#ff5d73;border-radius:99px;width:0}
+.tm{font-size:13px;font-weight:700;color:#8a6d6d;flex:none;direction:ltr}
 .again{display:none;margin:14px auto 0;border:0;border-radius:16px;background:#2bb673;color:#fff;font-family:inherit;font-size:20px;font-weight:800;padding:12px 30px;cursor:pointer}
 .again.on{display:block}
 .skip{display:block;margin:10px auto 0;border:0;background:none;color:#8a6d6d;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline}
@@ -78,7 +81,11 @@ body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#fff4ec;color
       </div>
     </div>
   </div>
-  <div class="bar"><i id="prog"></i></div>
+  <div class="ctrl">
+    <button class="pp" id="pp" aria-label="شغل أو وقف">▶</button>
+    <div class="seek" id="seek"><i id="prog"></i></div>
+    <span class="tm" id="tm">0:00</span>
+  </div>
 </div>
 <audio id="les" src="../../g1-math/audio/03-1_addition_1.mp3" preload="auto"></audio>
 <audio id="fx" preload="auto"></audio>
@@ -108,10 +115,21 @@ function ask(q){busy=true;les.pause();showScene(q.t-0.1);
  document.getElementById('qov').classList.add('on');
  playFx('audio/iq_'+q.n+'_q.mp3');}
 document.getElementById('skip').onclick=function(){document.getElementById('qov').classList.remove('on');busy=false;les.play();};
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
 les.addEventListener('timeupdate',function(){var t=les.currentTime;
  document.getElementById('prog').style.width=(t/les.duration*100)+'%';
+ document.getElementById('tm').textContent=fmt(t)+' / '+fmt(les.duration);
  if(!busy&&qi<qs.length&&t>=qs[qi].t){ask(qs[qi]);qi++;return;}
  if(!busy)showScene(t);});
+les.addEventListener('play',function(){document.getElementById('pp').textContent='⏸';});
+les.addEventListener('pause',function(){document.getElementById('pp').textContent='▶';});
+document.getElementById('pp').onclick=function(){if(les.paused){document.getElementById('start').style.display='none';les.play();}else les.pause();};
+var seek=document.getElementById('seek');
+function setSeek(e){var r=seek.getBoundingClientRect();var f=(r.right-e.clientX)/r.width;f=Math.max(0,Math.min(1,f));if(les.duration)les.currentTime=f*les.duration;}
+seek.addEventListener('pointerdown',function(e){setSeek(e);
+ var mv=function(ev){if(ev.buttons)setSeek(ev);};
+ document.addEventListener('pointermove',mv);
+ document.addEventListener('pointerup',function(){document.removeEventListener('pointermove',mv);},{once:true});});
 les.addEventListener('ended',function(){document.querySelectorAll('.scene').forEach(function(s){s.classList.remove('on')});document.getElementById('sc-done').classList.add('on');});
 document.getElementById('start').onclick=function(){this.style.display='none';les.play();};
 document.getElementById('replay').onclick=function(){qi=0;busy=false;les.currentTime=0;les.play();};
