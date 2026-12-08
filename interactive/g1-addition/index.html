@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>درس تفاعلي تجريبي - الجمع - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#ff5d73">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#fff4ec;color:#3a2a2a}
+.top{background:#ff5d73;color:#fff;padding:12px 16px;text-align:center}
+.top h1{margin:0;font-size:20px;font-weight:800}
+.top p{margin:2px 0 0;font-size:14px;opacity:.95}
+.draft{background:#fff;border:2px dashed #ff5d73;color:#c2253d;border-radius:12px;padding:6px 12px;text-align:center;font-weight:700;margin:10px auto;max-width:760px;font-size:14px}
+.stage-wrap{max-width:760px;margin:0 auto;padding:0 12px 24px}
+.stage{position:relative;background:linear-gradient(180deg,#fff,#ffeef0);border-radius:22px;box-shadow:0 4px 16px rgba(0,0,0,.10);overflow:hidden;min-height:380px;display:flex;align-items:center;justify-content:center}
+.scene{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.scene.on{display:flex}
+.scene h2{font-size:30px;margin:6px 0;color:#c2253d}
+.scene .eq{font-size:56px;font-weight:800;letter-spacing:2px;margin:10px 0;direction:ltr}
+.scene .note{font-size:18px;color:#8a6d6d;font-weight:600}
+.cubes{display:flex;gap:10px;align-items:flex-end;margin:14px 0;direction:ltr}
+.cube{width:44px;height:44px;border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.cube.r{background:#ff5d73}.cube.b{background:#4dabf7}
+.plus{font-size:40px;font-weight:800;color:#3a2a2a}
+.counts{display:flex;gap:10px;margin-top:10px;direction:ltr}
+.counts span{width:34px;height:34px;border-radius:50%;background:#ffd95a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;opacity:0;animation:pop .4s forwards}
+@keyframes pop{to{opacity:1;transform:scale(1)}from{opacity:0;transform:scale(.3)}}
+.hand{font-size:64px;margin:8px}
+.brain{font-size:54px;margin:6px}
+.stars{font-size:44px}
+.bigplay{position:absolute;inset:0;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;border:0;font-family:inherit;cursor:pointer;width:100%}
+.bigplay .btn{background:#2bb673;color:#fff;border-radius:20px;font-size:24px;font-weight:800;padding:16px 42px;box-shadow:0 4px 0 #1e8a57}
+.bigplay p{color:#8a6d6d;font-weight:700}
+.qov{position:absolute;inset:0;background:rgba(58,42,42,.55);display:none;align-items:center;justify-content:center;z-index:6;padding:16px}
+.qov.on{display:flex}
+.qcard{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:420px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.qcard h3{margin:0 0 4px;font-size:22px;color:#c2253d}
+.qcard .qq{font-size:40px;font-weight:800;margin:6px 0 12px;direction:ltr}
+.optrow{display:flex;gap:10px;justify-content:center}
+.opt{flex:1;border:3px solid #ffc2cb;background:#fff;border-radius:16px;font-family:inherit;font-size:34px;font-weight:800;padding:14px 0;cursor:pointer;color:#3a2a2a}
+.opt.bad{background:#ffd9d9;border-color:#e03131;animation:shake .4s}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.fb{min-height:26px;font-weight:700;margin-top:10px;font-size:17px}
+.bar{height:8px;background:#ffd9de;border-radius:99px;margin:10px 12px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#ff5d73;width:0;border-radius:99px}
+.again{display:none;margin:14px auto 0;border:0;border-radius:16px;background:#2bb673;color:#fff;font-family:inherit;font-size:20px;font-weight:800;padding:12px 30px;cursor:pointer}
+.again.on{display:block}
+.skip{display:block;margin:10px auto 0;border:0;background:none;color:#8a6d6d;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="top"><h1>درس تفاعلي تجريبي: الجمع</h1><p>أولى ابتدائي - رياضيات - عينة لسيّد</p></div>
+<div class="draft">عينة تجريبية - الدرس بيوقف ويسأل الطفل، ويكمل لما يجاوب صح</div>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="scene" id="sc-title"><h2>الجمع</h2><div style="font-size:60px">🧊➕🧊</div><p class="note">الدرس الأول</p></div>
+    <div class="scene" id="sc-intro"><h2>هات المكعبات!</h2><div class="cubes"><div class="cube r"></div><div class="cube r"></div><span class="plus">+</span><div class="cube b"></div><div class="cube b"></div><div class="cube b"></div></div><p class="note">٢ في كوم ... و٣ في كوم</p></div>
+    <div class="scene" id="sc-merge"><h2>ضم الكومين مع بعض</h2><div class="cubes"><div class="cube r"></div><div class="cube r"></div><div class="cube b"></div><div class="cube b"></div><div class="cube b"></div></div><div class="counts"><span style="animation-delay:.2s">١</span><span style="animation-delay:1.4s">٢</span><span style="animation-delay:2.6s">٣</span><span style="animation-delay:3.8s">٤</span><span style="animation-delay:5s">٥</span></div></div>
+    <div class="scene" id="sc-result"><h2>بقوا خمسة!</h2><div class="eq">٢ + ٣ = ٥</div><p class="note">اللي عملناه ده اسمه جمع</p></div>
+    <div class="scene" id="sc-eq"><h2>بنكتبها كده</h2><div class="eq">٢ + ٣ = ٥</div><p class="note">+ يعني زائد ... = يعني يساوي</p></div>
+    <div class="scene" id="sc-fingers"><h2>حيلة الدماغ والصوابع</h2><div><span class="brain">🧠</span><span class="hand">✋</span></div><p class="note">حط العدد الأول في دماغك ... وطلع التاني على صوابعك</p></div>
+    <div class="scene" id="sc-fingers2"><h2>٤ + ٢</h2><div><span class="brain">🧠٤</span> <span class="hand">🖐️☝️</span></div><div class="counts"><span style="animation-delay:.4s">٥</span><span style="animation-delay:1.8s">٦</span></div><p class="note">عد من بعد الأربعة</p></div>
+    <div class="scene" id="sc-practice"><h2>دورك تجرب</h2><div class="eq">٣ + ٢ = ؟</div><p class="note">بالحيلة: دماغك وصوابعك</p></div>
+    <div class="scene" id="sc-wrap"><h2>برافو عليك!</h2><div class="stars">⭐⭐⭐</div><p class="note">خلصنا الشرح</p></div>
+    <div class="scene" id="sc-done"><h2>أنت بطل الجمع!</h2><div class="stars">🏆🎉</div><button class="again on" id="replay">شغل الدرس من الأول</button></div>
+    <button class="bigplay" id="start"><span class="btn">▶ ابدأ الدرس</span><p>الصوت هيشتغل، والدرس هيسألك ٣ أسئلة في النص</p></button>
+    <div class="qov" id="qov">
+      <div class="qcard">
+        <h3 id="qtitle">سؤال!</h3>
+        <div class="qq" id="qtext"></div>
+        <div class="optrow" id="opts"></div>
+        <div class="fb" id="qfb"></div>
+        <button class="skip" id="skip">كمل من غير ما تجاوب</button>
+      </div>
+    </div>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</div>
+<audio id="les" src="../../g1-math/audio/03-1_addition_1.mp3" preload="auto"></audio>
+<audio id="fx" preload="auto"></audio>
+<script>
+var les=document.getElementById('les'), fx=document.getElementById('fx');
+var scenes=[[0,'sc-title'],[9.7,'sc-intro'],[29.5,'sc-merge'],[60.8,'sc-result'],[73.14,'sc-eq'],[120,'sc-fingers'],[150,'sc-fingers2'],[178.58,'sc-practice'],[232.82,'sc-wrap']];
+var qs=[
+ {t:73.14,q:'٢ + ٣ = ؟',opts:['٤','٥','٦'],ok:'٥',n:1},
+ {t:178.58,q:'٤ + ٢ = ؟',opts:['٥','٦','٧'],ok:'٦',n:2},
+ {t:232.82,q:'٣ + ٢ = ؟',opts:['٤','٥','٦'],ok:'٥',n:3}
+];
+var qi=0, busy=false;
+function showScene(t){var id=scenes[0][1];for(var i=0;i<scenes.length;i++){if(t>=scenes[i][0])id=scenes[i][1];}
+ document.querySelectorAll('.scene').forEach(function(s){s.classList.remove('on')});document.getElementById(id).classList.add('on');}
+function playFx(src,cb){fx.src=src;fx.onended=cb||null;fx.play();}
+function ask(q){busy=true;les.pause();showScene(q.t-0.1);
+ document.getElementById('qtext').textContent=q.q;
+ document.getElementById('qfb').textContent='';
+ var row=document.getElementById('opts');row.innerHTML='';
+ q.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;
+  b.onclick=function(){
+   if(o===q.ok){b.classList.add('good');document.getElementById('qfb').textContent='إجابة صحيحة!';
+    playFx('audio/iq_'+q.n+'_ok.mp3',function(){document.getElementById('qov').classList.remove('on');busy=false;les.play();});}
+   else{b.classList.add('bad');document.getElementById('qfb').textContent='حاول تاني...';
+    playFx('audio/iq_'+q.n+'_no.mp3');}};
+  row.appendChild(b);});
+ document.getElementById('qov').classList.add('on');
+ playFx('audio/iq_'+q.n+'_q.mp3');}
+document.getElementById('skip').onclick=function(){document.getElementById('qov').classList.remove('on');busy=false;les.play();};
+les.addEventListener('timeupdate',function(){var t=les.currentTime;
+ document.getElementById('prog').style.width=(t/les.duration*100)+'%';
+ if(!busy&&qi<qs.length&&t>=qs[qi].t){ask(qs[qi]);qi++;return;}
+ if(!busy)showScene(t);});
+les.addEventListener('ended',function(){document.querySelectorAll('.scene').forEach(function(s){s.classList.remove('on')});document.getElementById('sc-done').classList.add('on');});
+document.getElementById('start').onclick=function(){this.style.display='none';les.play();};
+document.getElementById('replay').onclick=function(){qi=0;busy=false;les.currentTime=0;les.play();};
+showScene(0);
+</script>
+</body>
+</html>
